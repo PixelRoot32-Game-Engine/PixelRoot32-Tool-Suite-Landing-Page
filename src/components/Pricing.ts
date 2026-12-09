@@ -16,7 +16,7 @@ const FEATURE_KEYS = [
 ];
 
 const featureList = () => `
-  <ul class="space-y-4 text-sm text-text-muted">
+  <ul class="grid grid-cols-1 gap-x-12 gap-y-4 text-sm text-text-muted md:grid-cols-2 lg:grid-cols-1">
     ${FEATURE_KEYS.map((key) => `
       <li class="flex items-start gap-2">
         ${CHECK}
@@ -94,7 +94,7 @@ export const Pricing = () => `
                 <div class="mt-6">
                   ${Price({ amount: '$ 5.99', oldAmount: '$ 10.99', gapClassName: 'gap-2', className: 'flex justify-center' })}
                 </div>
-                <p class="mt-2 text-center font-pixel text-[10px] uppercase tracking-widest text-retro">
+                <p class="mt-2 text-center font-pixel text-[10px] uppercase tracking-widest text-retro animate-pulse">
                   ${i18n.t('pricing.collector.price_sub')}
                 </p>
               </div>
