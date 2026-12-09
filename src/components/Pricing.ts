@@ -1,15 +1,14 @@
 import { i18n } from '../i18n';
-import { icon } from 'pixelroot32-components-landing-page';
 
 export const Pricing = () => {
-  const check = `<span class="text-primary mt-1">${icon('check', 'w-3 h-3')}</span>`;
+  const check = `<span class="mt-1.5 w-2 h-2 bg-palette-green flex-shrink-0" aria-hidden="true"></span>`;
 
   return `
     <section id="pricing" class="py-24 bg-surface/30 border-y-2 border-border-ui">
       <div class="container mx-auto px-4 relative z-10">
         <div class="text-center mb-8">
-          <h2 class="font-display font-bold text-4xl md:text-5xl mb-4 tracking-tight">
-            <span class="text-primary">${i18n.t('pricing.title')}</span>
+          <h2 class="font-display font-bold text-4xl md:text-5xl mb-4 tracking-tight text-white">
+            ${i18n.t('pricing.title')}
           </h2>
           <div class="mt-8 max-w-2xl mx-auto">
             <div class="inline-block px-6 py-3 bg-surface border-2 border-border-ui">
@@ -22,14 +21,14 @@ export const Pricing = () => {
 
         <div class="flex items-center justify-center max-w-6xl mx-auto">
           <!-- Collector's Edition Window: one column on mobile, two on desktop -->
-          <div class="w-full max-w-xl lg:max-w-5xl bg-panel border-2 border-black shadow-block-ink flex flex-col relative z-20">
+          <div class="w-full max-w-xl lg:max-w-5xl bg-background border-2 border-border-ui shadow-block flex flex-col relative z-20">
             <!-- Window Header -->
-            <div class="bg-chrome px-4 py-2 border-b-2 border-black flex justify-between items-center">
+            <div class="bg-chrome px-4 py-2 border-b-2 border-border-ui flex justify-between items-center">
               <span class="text-white font-mono text-sm font-bold uppercase tracking-wider">${i18n.t('pricing.collector.title')}</span>
             </div>
 
             <!-- Window Content -->
-            <div class="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 flex-grow bg-panel">
+            <div class="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 flex-grow bg-background">
 
               <!-- Left: product shot + price -->
               <div class="flex flex-col items-center lg:justify-center">
@@ -49,7 +48,7 @@ export const Pricing = () => {
                 </div>
 
                 <div class="flex items-start gap-3 font-mono text-white">
-                  <p class="font-black text-5xl tracking-tighter">$ 5<span class="text-lg tracking-normal">.99</span></p>
+                  <p class="font-black text-5xl tracking-tighter text-retro">$ 5<span class="text-lg tracking-normal">.99</span></p>
                   <p class="mt-1 text-2xl text-text-muted line-through decoration-2">$ 10.99</p>
                 </div>
 

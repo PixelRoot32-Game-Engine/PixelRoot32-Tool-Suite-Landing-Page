@@ -4,9 +4,9 @@ import { Button, icon } from 'pixelroot32-components-landing-page';
 export const WaitlistModal = () => {
   return `
     <div id="waitlist-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4">
-      <div class="w-full max-w-md bg-panel border-2 border-black shadow-block-ink flex flex-col">
+      <div class="w-full max-w-md bg-background border-2 border-border-ui shadow-block flex flex-col">
         <!-- Window Header -->
-        <div class="bg-chrome px-4 py-2 border-b-2 border-black flex justify-between items-center">
+        <div class="bg-chrome px-4 py-2 border-b-2 border-border-ui flex justify-between items-center">
           <span class="text-white font-mono text-sm font-bold uppercase tracking-wider">${i18n.t('waitlist.title')}</span>
           <button id="close-modal-btn" class="w-5 h-5 bg-black text-text-muted flex items-center justify-center hover:text-retro transition-colors group">
              <span class="group-hover:text-retro">${icon('cross', 'w-3 h-3')}</span>

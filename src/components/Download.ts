@@ -23,8 +23,7 @@ export function Download(): string {
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header -->
         <div class="text-center mb-10">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-panel border-2 border-border-ui text-text-muted text-xs font-mono mb-6">
-            <span class="w-2 h-2 bg-secondary" aria-hidden="true"></span>
+          <div class="inline-flex items-center px-4 py-2 bg-panel border-2 border-border-ui text-retro text-[10px] font-mono uppercase tracking-widest mb-6">
             <span id="download-version">${i18n.t('download.version')}</span>
           </div>
           <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">
@@ -35,27 +34,27 @@ export function Download(): string {
           </p>
         </div>
 
-        <!-- Single Download Card: L2 panel, hard black offset -->
-        <div class="bg-panel border-2 border-black shadow-block-ink mb-10">
+        <!-- Single Download Card: chrome header, canvas body -->
+        <div class="bg-background border-2 border-border-ui shadow-block mb-10">
           <!-- Window Header -->
-          <div class="bg-chrome px-4 py-3 border-b-2 border-black">
+          <div class="bg-chrome px-4 py-3 border-b-2 border-border-ui">
             <span class="text-white font-mono text-sm font-bold uppercase tracking-wider">${i18n.t('download.available_os')}</span>
           </div>
           
           <!-- Window Content -->
-          <div class="p-8 bg-panel">
+          <div class="p-8 bg-background">
             <!-- Platform Icons -->
             <div class="flex items-center justify-center gap-8 mb-8">
               <div class="flex flex-col items-center gap-2 text-[#00a4ef]">
                 ${windowsIcon}
                 <span class="font-mono text-xs text-text-muted">Windows</span>
               </div>
-              <div class="w-px h-12 bg-black"></div>
+              <div class="w-px h-12 bg-border-ui"></div>
               <div class="flex flex-col items-center gap-2 text-text-muted">
                 ${macosIcon}
                 <span class="font-mono text-xs text-text-muted">macOS</span>
               </div>
-              <div class="w-px h-12 bg-black"></div>
+              <div class="w-px h-12 bg-border-ui"></div>
               <div class="flex flex-col items-center gap-2 text-secondary">
                 ${linuxIcon}
                 <span class="font-mono text-xs text-text-muted">Linux</span>
