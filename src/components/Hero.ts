@@ -47,8 +47,8 @@ export function Hero(): string {
 
     ${Carousel({
       id: 'hero-carousel',
-      // The frame's footer is left-aligned (DS / 12); it must not inherit the hero's centring.
-      className: 'max-w-5xl mx-auto text-left',
+      frame: 'bare',
+      className: 'max-w-5xl mx-auto',
       slides: [
         { src: './assets/tilemap/tilemap-editor-orthogonal.webp', alt: i18n.t('hero.carousel.orthogonal') },
         { src: './assets/tilemap/tilemap-editor-isometric.webp', alt: i18n.t('hero.carousel.isometric') }
