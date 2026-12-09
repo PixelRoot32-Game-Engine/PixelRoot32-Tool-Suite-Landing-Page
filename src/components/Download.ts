@@ -1,5 +1,5 @@
 import { i18n } from '../i18n';
-import { Button, SectionHeader, Window } from 'pixelroot32-components-landing-page';
+import { Button, Chip, SectionHeader, Window } from 'pixelroot32-components-landing-page';
 
 const githubReleasesUrl = 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Tool-Suite-Releases/releases';
 
@@ -29,10 +29,18 @@ const githubIcon = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"
  * mark finish — L1 fill, 2px `#888888`, secondary label, mono 700 uppercase, radius 0 —
  * and the same 208x28 geometry the Engine page ships.
  */
-const versionPill = () => `
-  <div class="inline-flex items-center justify-center h-7 w-52 px-4 mb-4 bg-surface border-2 border-border-ui text-secondary text-[10px] font-mono font-bold uppercase tracking-widest">
-    <span id="download-version">${i18n.t('download.version')}</span>
-  </div>`;
+/**
+ * Version tag: the shared `Chip` in its `version` tone, with the live dot the shipped page
+ * draws. `labelId` keeps the `#download-version` hook on the label span, so
+ * `initVersionDisplay` rewrites the number without dropping the dot.
+ */
+const versionPill = () => Chip({
+  label: i18n.t('download.version'),
+  tone: 'version',
+  dot: true,
+  labelId: 'download-version',
+  className: 'mb-4'
+});
 
 export function Download(): string {
   return `
