@@ -98,7 +98,7 @@ export const Pricing = () => `
                   ${i18n.t('pricing.collector.price_sub')}
                 </p>
                 <div class="mt-6">
-                  ${Price({ amount: '$ 5.99', oldAmount: '$ 10.99' })}
+                  ${Price({ amount: '$ 5.99', oldAmount: '$ 10.99', gapClassName: 'gap-2' })}
                 </div>
                 ${featureList()}
                 ${checkoutBlock()}
