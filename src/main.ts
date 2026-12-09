@@ -3,6 +3,7 @@ import {
   Navigation, initNavigation, Hero, initHero, Download, Features, Showcase, Pricing, WaitlistModal, 
   Footer, initLanguageSwitcher, initWaitlistModal 
 } from './components';
+import { initTabs } from 'pixelroot32-components-landing-page';
 import { initVersionDisplay } from './utils/version';
 import { i18n } from './i18n';
 
@@ -49,6 +50,7 @@ function renderApp(): void {
   // Initialize functionalities
   initNavigation(app);
   initHero(app);
+  initTabs(app);
   initLanguageSwitcher(app);
   initWaitlistModal(app);
   

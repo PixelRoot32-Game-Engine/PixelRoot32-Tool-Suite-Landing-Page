@@ -3,7 +3,6 @@ export * from './Hero';
 export * from './Download';
 export * from './Features';
 export * from './Showcase';
-export * from './Tabs';
 export * from './Pricing';
 export * from './WaitlistModal';
 export * from './Footer';
