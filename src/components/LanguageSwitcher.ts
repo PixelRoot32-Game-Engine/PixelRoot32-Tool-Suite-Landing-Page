@@ -1,23 +1,38 @@
 import { i18n, type Language } from '../i18n';
 
+/**
+ * Cell geometry read from the `01 Nav` board: a 28x28 box with a 4px gap between
+ * the two, 10px mono bold label, retro fill for the current language and the card
+ * surface for the other one. The border is the design system's `#888888`; the board
+ * draws `#b3b3b3`, which is a text-only tone and not sanctioned as a border.
+ */
+const cellBase =
+  'inline-flex h-7 w-7 items-center justify-center border-2 text-[10px] font-mono font-bold uppercase transition-colors';
+const cellActive = 'border-border-ui bg-retro text-black';
+const cellIdle = 'border-border-ui bg-surface text-text-muted hover:text-text-high';
+
 function mountSwitcher(switcherContainer: Element): void {
   const currentLang = i18n.getLanguage();
+  // The visible `EN` / `ES` is the accessible name, so no extra label is invented:
+  // the switcher carries no i18n key and the board only draws the two codes.
+  const cell = (lang: Language): string => {
+    const isActive = currentLang === lang;
+    return `
+      <button
+        type="button"
+        data-lang="${lang}"
+        aria-pressed="${isActive ? 'true' : 'false'}"
+        class="${cellBase} ${isActive ? cellActive : cellIdle}"
+      >
+        ${lang.toUpperCase()}
+      </button>
+    `;
+  };
+
   switcherContainer.innerHTML = `
-    <div class="flex items-center bg-panel border-2 border-border-ui p-1">
-      <button 
-        type="button"
-        data-lang="en" 
-        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'en' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
-      >
-        EN
-      </button>
-      <button 
-        type="button"
-        data-lang="es" 
-        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'es' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
-      >
-        ES
-      </button>
+    <div class="flex items-center gap-1">
+      ${cell('en')}
+      ${cell('es')}
     </div>
   `;
 
