@@ -33,7 +33,7 @@ const featureList = () => `
  * paragraph for a static `error` prop, which this runtime error is not.
  */
 const checkoutBlock = () => `
-  <div class="mt-auto pt-10">
+  <div class="mt-auto w-full max-w-[750px] mx-auto pt-10">
     <div id="checkout-form">
       <div class="mb-4">
         ${Field({
