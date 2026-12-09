@@ -16,7 +16,7 @@ const FEATURE_KEYS = [
 ];
 
 const featureList = () => `
-  <ul class="mt-10 space-y-3 text-sm text-text-muted">
+  <ul class="space-y-4 text-sm text-text-muted">
     ${FEATURE_KEYS.map((key) => `
       <li class="flex items-start gap-2">
         ${CHECK}
@@ -33,7 +33,7 @@ const featureList = () => `
  * paragraph for a static `error` prop, which this runtime error is not.
  */
 const checkoutBlock = () => `
-  <div class="mt-10">
+  <div class="mt-auto pt-10">
     <div id="checkout-form">
       <div class="mb-4">
         ${Field({
@@ -71,35 +71,36 @@ export const Pricing = () => `
         ${Window({
           title: i18n.t('pricing.collector.title'),
           dots: false,
-          className: 'w-full',
+          className: 'w-full max-w-5xl mx-auto',
           bodyClassName: 'p-8',
           children: `
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-              <!-- Left: the product capture. The image stays at full opacity: fading it
-                   re-rasterises the downscaled screenshot and makes the grid lines shimmer.
-                   The dimming lives in an overlay instead. -->
-              <div>
-                <div class="relative w-full aspect-[4/3] overflow-hidden border-2 border-border-ui bg-background group">
+              <!-- Left: the capture, then the price under it — the shipped page's distribution.
+                   The image stays at full opacity: fading it re-rasterises the downscaled
+                   screenshot and makes the grid lines shimmer. The dimming lives in an overlay. -->
+              <div class="flex flex-col items-center lg:justify-center">
+                <div class="relative w-full aspect-video overflow-hidden border-2 border-border-ui bg-background group">
                   <img
                     src="./assets/tilemap/tilemap-editor-orthogonal.webp"
                     alt="PixelRoot32 Tilemap Editor"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-contain"
                   >
                   <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500"></div>
                   <div class="absolute bottom-4 left-4 bg-background/85 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-text-high">
                     Module 01: Tilemap Editor
                   </div>
                 </div>
-              </div>
 
-              <!-- Right: offer eyebrow, price, feature rows, checkout -->
-              <div class="flex flex-col">
-                <p class="font-pixel text-[10px] uppercase tracking-widest text-retro">
+                <div class="mt-6">
+                  ${Price({ amount: '$ 5.99', oldAmount: '$ 10.99', gapClassName: 'gap-2', className: 'flex justify-center' })}
+                </div>
+                <p class="mt-2 text-center font-pixel text-[10px] uppercase tracking-widest text-retro">
                   ${i18n.t('pricing.collector.price_sub')}
                 </p>
-                <div class="mt-6">
-                  ${Price({ amount: '$ 5.99', oldAmount: '$ 10.99', gapClassName: 'gap-2' })}
-                </div>
+              </div>
+
+              <!-- Right: the seven rows, then the checkout -->
+              <div class="flex flex-col">
                 ${featureList()}
                 ${checkoutBlock()}
               </div>
