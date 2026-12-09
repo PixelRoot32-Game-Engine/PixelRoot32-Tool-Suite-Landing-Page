@@ -15,12 +15,23 @@ const FEATURE_KEYS = [
   'pricing.collector.feat7'
 ];
 
+/**
+ * The live page emphasises three rows: the first white bold, the sixth in an accent and the
+ * seventh white. The sixth is the one the owner asked for in the retro token, so it is yellow
+ * here instead of the shipped `#CD2F50`.
+ */
+const ROW_EMPHASIS: Record<string, string> = {
+  'pricing.collector.feat1': 'text-white font-bold',
+  'pricing.collector.feat6': 'text-retro font-bold',
+  'pricing.collector.feat7': 'text-white'
+};
+
 const featureList = () => `
   <ul class="grid grid-cols-1 gap-x-12 gap-y-4 text-sm text-text-muted md:grid-cols-2 lg:grid-cols-1">
     ${FEATURE_KEYS.map((key) => `
       <li class="flex items-start gap-2">
         ${CHECK}
-        <span>${i18n.t(key)}</span>
+        <span class="${ROW_EMPHASIS[key] || ''}">${i18n.t(key)}</span>
       </li>`).join('')}
   </ul>`;
 
