@@ -8,7 +8,7 @@ export function Hero(): string {
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h1 class="text-5xl lg:text-7xl font-black mb-6 tracking-tight leading-tight">
+    <h1 class="font-display font-bold text-5xl lg:text-7xl mb-6 tracking-tight leading-tight">
       ${i18n.t('hero.title')}
     </h1>
     
@@ -17,8 +17,7 @@ export function Hero(): string {
     </p>
 
     <div class="relative max-w-5xl mx-auto">
-      <div class="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-retro opacity-20 blur-xl"></div>
-      <div class="relative bg-surface border-4 border-black shadow-block-hover-lg">
+      <div class="relative bg-surface border-4 border-border-ui shadow-block-hover-lg">
         ${Carousel({
           id: 'hero-carousel',
           slides: [

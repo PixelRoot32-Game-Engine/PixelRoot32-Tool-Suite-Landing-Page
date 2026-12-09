@@ -19,18 +19,15 @@ const linuxIcon = `<svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
 
 export function Download(): string {
   return `
-    <section id="download" class="py-24 bg-surface/30 border-y border-border-ui relative overflow-hidden">
+    <section id="download" class="py-24 bg-surface/30 border-y-2 border-border-ui relative overflow-hidden">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header -->
         <div class="text-center mb-10">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-mono mb-6">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-            </span>
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-panel border-2 border-border-ui text-text-muted text-xs font-mono mb-6">
+            <span class="w-2 h-2 bg-secondary" aria-hidden="true"></span>
             <span id="download-version">${i18n.t('download.version')}</span>
           </div>
-          <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight uppercase">
+          <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">
             ${i18n.t('download.title')}
           </h2>
           <p class="text-text-muted text-lg max-w-2xl mx-auto leading-relaxed">
@@ -38,27 +35,27 @@ export function Download(): string {
           </p>
         </div>
 
-        <!-- Single Download Card -->
-        <div class="bg-[#333333] border-2 border-[#1a1a1a] shadow-block hover:shadow-block-hover transition-all duration-300 mb-10">
+        <!-- Single Download Card: L2 panel, hard black offset -->
+        <div class="bg-panel border-2 border-black shadow-block-ink mb-10">
           <!-- Window Header -->
-          <div class="bg-[#444444] px-4 py-3 border-b-2 border-[#1a1a1a] flex justify-between items-center">
+          <div class="bg-chrome px-4 py-3 border-b-2 border-black">
             <span class="text-white font-mono text-sm font-bold uppercase tracking-wider">${i18n.t('download.available_os')}</span>
           </div>
           
           <!-- Window Content -->
-          <div class="p-8 bg-gradient-to-b from-[#333333] to-[#2a2a2a]">
+          <div class="p-8 bg-panel">
             <!-- Platform Icons -->
             <div class="flex items-center justify-center gap-8 mb-8">
               <div class="flex flex-col items-center gap-2 text-[#00a4ef]">
                 ${windowsIcon}
                 <span class="font-mono text-xs text-text-muted">Windows</span>
               </div>
-              <div class="w-px h-12 bg-[#444444]"></div>
+              <div class="w-px h-12 bg-black"></div>
               <div class="flex flex-col items-center gap-2 text-text-muted">
                 ${macosIcon}
                 <span class="font-mono text-xs text-text-muted">macOS</span>
               </div>
-              <div class="w-px h-12 bg-[#444444]"></div>
+              <div class="w-px h-12 bg-black"></div>
               <div class="flex flex-col items-center gap-2 text-secondary">
                 ${linuxIcon}
                 <span class="font-mono text-xs text-text-muted">Linux</span>
@@ -77,7 +74,7 @@ export function Download(): string {
               rel="noopener noreferrer"
               class="block w-full"
             >
-              <button class="w-full bg-primary text-black font-mono font-bold uppercase tracking-wider py-4 px-6 border-2 border-black shadow-block hover:shadow-block-hover hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-3">
+              <button class="w-full bg-primary text-white font-mono font-bold uppercase tracking-wider py-4 px-6 border-2 border-black shadow-block hover:shadow-block-hover hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-3">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 ${i18n.t('download.cta_github')}
               </button>
@@ -86,7 +83,7 @@ export function Download(): string {
         </div>
         
         <!-- Note -->
-        <p class="text-center text-[#666666] font-mono text-xs uppercase tracking-tighter mb-4">
+        <p class="text-center text-text-muted font-mono text-xs uppercase tracking-widest mb-4">
           ${i18n.t('download.note')}
         </p>
         
@@ -94,12 +91,6 @@ export function Download(): string {
         <p class="text-center text-text-muted font-mono text-xs max-w-2xl mx-auto leading-relaxed">
           ${i18n.t('download.license_note')}
         </p>
-      </div>
-      
-      <!-- Background Elements -->
-      <div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-5 -z-10">
-        <div class="absolute top-1/4 left-10 w-64 h-64 bg-primary rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-1/4 right-10 w-64 h-64 bg-secondary rounded-full blur-[120px]"></div>
       </div>
     </section>
   `;

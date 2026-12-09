@@ -3,18 +3,18 @@ import { i18n, type Language } from '../i18n';
 function mountSwitcher(switcherContainer: Element): void {
   const currentLang = i18n.getLanguage();
   switcherContainer.innerHTML = `
-    <div class="flex items-center bg-surface border border-border-ui p-1 rounded-sm">
+    <div class="flex items-center bg-panel border-2 border-border-ui p-1">
       <button 
         type="button"
         data-lang="en" 
-        class="px-3 py-1 text-xs font-mono font-bold transition-all ${currentLang === 'en' ? 'bg-primary text-black' : 'text-text-muted hover:text-text-high'}"
+        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'en' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
       >
         EN
       </button>
       <button 
         type="button"
         data-lang="es" 
-        class="px-3 py-1 text-xs font-mono font-bold transition-all ${currentLang === 'es' ? 'bg-primary text-black' : 'text-text-muted hover:text-text-high'}"
+        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'es' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
       >
         ES
       </button>
