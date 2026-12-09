@@ -45,18 +45,22 @@ export function Hero(): string {
       ${i18n.t('hero.subtitle')}
     </p>
 
-    ${Carousel({
-      id: 'hero-carousel',
-      frame: 'bare',
-      className: 'max-w-5xl mx-auto',
-      slides: [
-        { src: './assets/tilemap/tilemap-editor-orthogonal.webp', alt: i18n.t('hero.carousel.orthogonal') },
-        { src: './assets/tilemap/tilemap-editor-isometric.webp', alt: i18n.t('hero.carousel.isometric') }
-      ],
-      imageClassName: 'h-auto',
-      prevLabel: i18n.t('hero.carousel.prev'),
-      nextLabel: i18n.t('hero.carousel.next')
-    })}
+    <div class="relative mx-auto max-w-5xl">
+      <!-- The shipped hero's halo: primary -> secondary -> retro under the plate, blurred. -->
+      <div class="pointer-events-none absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-retro opacity-20 blur-xl" aria-hidden="true"></div>
+      ${Carousel({
+        id: 'hero-carousel',
+        frame: 'bare',
+        className: 'relative',
+        slides: [
+          { src: './assets/tilemap/tilemap-editor-orthogonal.webp', alt: i18n.t('hero.carousel.orthogonal') },
+          { src: './assets/tilemap/tilemap-editor-isometric.webp', alt: i18n.t('hero.carousel.isometric') }
+        ],
+        imageClassName: 'h-auto',
+        prevLabel: i18n.t('hero.carousel.prev'),
+        nextLabel: i18n.t('hero.carousel.next')
+      })}
+    </div>
   </div>
 </main>`;
 }
