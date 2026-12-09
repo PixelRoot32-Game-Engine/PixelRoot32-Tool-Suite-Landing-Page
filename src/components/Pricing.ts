@@ -43,7 +43,7 @@ export const Pricing = () => {
                     class="w-full h-full object-contain"
                   >
                   <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500"></div>
-                  <div class="absolute bottom-4 left-4 bg-background/85 px-2 py-1 text-primary font-mono text-[10px] uppercase tracking-widest">
+                  <div class="absolute bottom-4 left-4 bg-background/85 px-2 py-1 text-text-high font-mono text-[10px] uppercase tracking-widest">
                     Module 01: Tilemap Editor
                   </div>
                 </div>
