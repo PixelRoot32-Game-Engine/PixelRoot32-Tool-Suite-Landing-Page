@@ -55,7 +55,7 @@ export function Features(): string {
         title: i18n.t('features.suite.title'),
         description: i18n.t('features.suite.description'),
         variant: 'retro',
-        icon: icon('cartridge', 'w-6 h-6')
+        icon: icon('license', 'w-6 h-6')
       })}
     </div>
   </div>
