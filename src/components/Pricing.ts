@@ -72,7 +72,7 @@ export const Pricing = () => `
       <div class="text-center">
         ${SectionHeader({ title: i18n.t('pricing.title'), size: 'lg' })}
         <div class="mt-4 max-w-4xl mx-auto bg-surface border-2 border-border-ui px-8 py-2">
-          <p class="text-left font-mono text-xs leading-snug text-text-muted">
+          <p class="text-center font-mono text-xs leading-snug text-text-muted">
             ${i18n.t('pricing.engine_note')}
           </p>
         </div>
