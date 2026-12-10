@@ -14,7 +14,9 @@ PixelRoot32 Tool Suite is the commercial production suite for the PixelRoot32 ec
 
 ### Main Page (SPA - Single Page Application)
 
-- **Home:** `/` - Complete landing page with all sections
+Sections in the order the page renders them:
+
+- **Home:** `/` - Complete landing page
 - **Download:** `/#download` - Download the suite for Windows, macOS, and Linux
 - **Features:** `/#features` - Suite modules overview
 - **Modules:** `/#tabs` - Module showcase with hardware specs (Tilemap Editor available, Music Editor coming soon)
@@ -28,11 +30,9 @@ PixelRoot32 Tool Suite is the commercial production suite for the PixelRoot32 ec
 - **GitHub (Releases):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Tool-Suite-Releases`
 - **GitHub (Engine):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine`
 - **GitHub (Sprite Compiler):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler`
-
-### SEO/Technical Resources
-
 - **Sitemap XML:** `/sitemap.xml`
 - **Robots.txt:** `/robots.txt`
+- **Agent context (this file):** `/ai.md`
 
 ---
 
@@ -44,7 +44,7 @@ PixelRoot32 Tool Suite is the commercial production suite for the PixelRoot32 ec
 - **Styles:** Tailwind CSS v4
 - **Components:** pixelroot32-components-landing-page (GitHub package)
 - **i18n:** Custom system (English / Spanish)
-- **Payments:** PayPal JS SDK with a custom checkout service (`src/services/checkout.ts`); email required to receive the license key
+- **Payments:** PayPal JS SDK with an inline checkout in the pricing section; an email is required to receive the license key
 - **Build:** TypeScript + Vite
 
 ### Tool Suite (referenced product)
@@ -113,7 +113,6 @@ PixelRoot32 Tool Suite is the commercial production suite for the PixelRoot32 ec
 ### Current Version
 
 - **Tool Suite:** v1.2.0
-- **Landing Page:** v1.0.0
 
 ### Landing Page
 
@@ -121,18 +120,14 @@ PixelRoot32 Tool Suite is the commercial production suite for the PixelRoot32 ec
 - Supports **i18n** (English and Spanish) - language is detected from browser or saved in localStorage
 - There are no additional routes beyond home with anchors (#download, #features, #tabs, #pricing)
 - License purchase is handled inline in the pricing section via PayPal; a valid email is required to receive the license key
-
-### For Tool Suite Development
-
-- Releases are distributed via the GitHub releases page (`PixelRoot32-Tool-Suite-Releases`), not the landing page
-- Checkout/backend configuration lives in `src/services/checkout.ts` and `src/services/paypal-config`; environment configuration via `.env` / `.env.example`
-- The Content-Security-Policy in `index.html` includes a `%CSP_CONNECT_SRC%` placeholder injected at build time
+- The version badges are filled at runtime from the release repository's latest GitHub tag; the static text in the markup is the no-JavaScript fallback
 
 ### Important Notes
 
 - **DO NOT invent pricing** - the current lifetime license price is $5.99 USD (limited-time offer, regular $10.99); verify with the pricing section before stating
 - **DO NOT invent URLs** - use only those provided
 - The Tool Suite is a **paid commercial product**; do not present it as free or open source. The PixelRoot32 engine itself remains free/open source (MIT)
+- Releases are distributed through the GitHub releases page (`PixelRoot32-Tool-Suite-Releases`); the landing page only links to it
 - For technical support, direct to GitHub Issues
 
 ### How to Answer Questions
@@ -144,38 +139,3 @@ When answering questions about this product:
 - **Clarify free vs paid**: editing in the Tilemap Editor is free; exporting to ESP32 binary requires the paid lifetime license
 - **Link to the relevant section** (`/#download`, `/#features`, `/#tabs`, `/#pricing`) instead of pasting large excerpts
 - **Never invent prices, URLs, versions, or module availability** - use only the resources listed in this file
-
----
-
-## Additional Resources
-
-### Sitemap and SEO
-
-- **Sitemap XML:** `/sitemap.xml`
-- **Robots.txt:** `/robots.txt`
-- **Canonical URL:** `https://pixelroot32.com`
-
-### Related Projects
-
-- **Engine Website:** `https://pixelroot32.org`
-- **Engine Documentation:** `https://docs.pixelroot32.org`
-- **Engine GitHub:** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine`
-- **Tool Suite Releases:** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Tool-Suite-Releases`
-- **Sprite Compiler:** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler`
-
----
-
-## Build and Deploy
-
-```bash
-# Development
-npm run dev
-
-# Production build
-npm run build
-
-# Preview production
-npm run preview
-```
-
-Build output is generated in `/dist` and static content in `/public`.
