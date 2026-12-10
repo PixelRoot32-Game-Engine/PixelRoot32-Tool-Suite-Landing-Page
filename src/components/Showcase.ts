@@ -1,18 +1,15 @@
 import { i18n } from '../i18n';
-import { Tabs } from './Tabs';
+import { Tabs, icon } from 'pixelroot32-components-landing-page';
 
-const tilemapIcon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>`;
+// Tab glyphs: `Tabs` forces its tab icons to 14px (h-3.5 w-3.5).
+const tilemapIcon = icon('layout-grid', 'h-3.5 w-3.5');
+const musicIcon = icon('music', 'h-3.5 w-3.5');
 
-const musicIcon = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>`;
-
-// Icons for specs
-const tileIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>`;
-
-const mapIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A2 2 0 013 15.483V8.517a2 2 0 011.553-1.793L9 4m0 16v-8m0 8l5.447-2.724A2 2 0 0021 15.483V8.517a2 2 0 00-1.553-1.793L15 4m0 16v-8m0-8l-5.447 2.724L9 4m6 0l-5.447 2.724L15 4"></path></svg>`;
-
-const layersIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"></path></svg>`;
-
-const colorIcon = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>`;
+// Spec-well glyphs: `Tabs` forces the well icon to 24px (h-6 w-6).
+const tileIcon = icon('arrows-maximize', 'h-6 w-6');
+const mapIcon = icon('map', 'h-6 w-6');
+const layersIcon = icon('stack-2', 'h-6 w-6');
+const colorIcon = icon('palette', 'h-6 w-6');
 
 type ModuleStatus = 'available' | 'coming-soon';
 type ColorVariant = 'primary' | 'secondary' | 'retro';
