@@ -1,15 +1,15 @@
 import { i18n } from '../i18n';
-import { Button } from 'pixelroot32-components-landing-page';
+import { Button, icon } from 'pixelroot32-components-landing-page';
 
 export const WaitlistModal = () => {
   return `
-    <div id="waitlist-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div class="w-full max-w-md bg-[#333333] border-2 border-[#1a1a1a] shadow-block flex flex-col animate-in fade-in zoom-in duration-200">
+    <div id="waitlist-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4">
+      <div class="w-full max-w-md bg-background border-2 border-border-ui shadow-block flex flex-col">
         <!-- Window Header -->
-        <div class="bg-[#444444] px-4 py-2 border-b-2 border-[#1a1a1a] flex justify-between items-center">
+        <div class="bg-chrome px-4 py-2 border-b-2 border-border-ui flex justify-between items-center">
           <span class="text-white font-mono text-sm font-bold uppercase tracking-wider">${i18n.t('waitlist.title')}</span>
-          <button id="close-modal-btn" class="w-5 h-5 bg-[#1a1a1a] flex items-center justify-center hover:bg-retro transition-colors group">
-             <span class="text-[#666666] group-hover:text-white text-[10px] leading-none">×</span>
+          <button id="close-modal-btn" class="w-5 h-5 bg-black text-text-muted flex items-center justify-center hover:text-retro transition-colors group">
+             <span class="group-hover:text-retro">${icon('cross', 'w-3 h-3')}</span>
           </button>
         </div>
         
@@ -22,7 +22,7 @@ export const WaitlistModal = () => {
             
             <form id="waitlist-form" class="space-y-6">
               <div class="space-y-2">
-                <label for="waitlist-email" class="block text-primary font-mono text-xs uppercase tracking-widest font-bold">
+                <label for="waitlist-email" class="block text-text-muted font-mono text-xs uppercase tracking-widest font-bold">
                   ${i18n.t('waitlist.email_label')}
                 </label>
                 <input 
@@ -30,18 +30,16 @@ export const WaitlistModal = () => {
                   id="waitlist-email" 
                   required 
                   placeholder="${i18n.t('waitlist.email_placeholder')}"
-                  class="w-full bg-[#1a1a1a] border-2 border-[#1a1a1a] p-3 text-white font-mono text-sm focus:border-primary focus:outline-none transition-colors placeholder:text-[#444444]"
+                  class="w-full bg-background border-2 border-border-ui p-3 text-white font-mono text-sm focus:border-primary focus:outline-none transition-colors placeholder:text-text-muted/50"
                 >
-                <p id="waitlist-error" class="hidden text-retro font-mono text-[10px] uppercase mt-1 tracking-tighter"></p>
+                <p id="waitlist-error" class="hidden text-retro font-mono text-[10px] uppercase mt-1 tracking-widest"></p>
               </div>
               
               <label class="flex items-center gap-3 cursor-pointer group">
                 <div class="relative flex items-center">
                   <input type="checkbox" id="early-access-check" class="sr-only peer">
-                  <div class="w-5 h-5 bg-[#1a1a1a] border-2 border-[#1a1a1a] peer-checked:bg-primary transition-all"></div>
-                  <svg class="absolute w-3 h-3 text-black left-1 top-1 opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                  </svg>
+                  <div class="w-5 h-5 bg-background border-2 border-border-ui peer-checked:bg-retro peer-checked:border-black transition-colors"></div>
+                  <span class="absolute left-1 top-1 text-black opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none">${icon('check', 'w-3 h-3')}</span>
                 </div>
                 <span class="text-text-muted font-mono text-xs group-hover:text-white transition-colors">
                   ${i18n.t('waitlist.checkbox')}
@@ -55,7 +53,7 @@ export const WaitlistModal = () => {
                   variant: 'primary',
                   className: 'w-full py-4 text-lg'
                 })}
-                <p class="text-[10px] text-center text-[#666666] font-mono mt-4 uppercase tracking-tighter">
+                <p class="text-[10px] text-center text-text-muted font-mono mt-4 uppercase tracking-widest">
                   ${i18n.t('waitlist.disclaimer')}
                 </p>
               </div>
@@ -63,11 +61,11 @@ export const WaitlistModal = () => {
           </div>
           
           <!-- Success Message (Hidden by default) -->
-          <div id="waitlist-success-msg" class="hidden py-8 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <span class="text-primary text-3xl">✓</span>
+          <div id="waitlist-success-msg" class="hidden py-8 text-center">
+            <div class="w-16 h-16 bg-background border-2 border-border-ui flex items-center justify-center mx-auto mb-6">
+              <span class="text-secondary">${icon('check', 'w-6 h-6')}</span>
             </div>
-            <h3 class="text-white font-mono font-bold text-lg mb-4 uppercase tracking-tighter">
+            <h3 class="text-white font-mono font-bold text-lg mb-4 uppercase tracking-widest">
               ${i18n.t('waitlist.success')}
             </h3>
             ${Button({
